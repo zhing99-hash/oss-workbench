@@ -6,6 +6,20 @@ OSS Workbench 是一个 **本地优先、AI 助手原生** 的开源项目管理
 
 ![工作台界面，使用演示数据](docs/assets/workbench.png)
 
+## 项目展示页：第三结点 · 城市光链（`globe/`）
+
+仓库里的 [`globe/`](globe/) 是 **io011.com · 第三结点** 的 3D 城市光链展示页：可交互的地球仪与 15 座城市、25 条发光链路，环绕地球的项目卫星、**左侧垂直居中的单卡项目面板**（卡片下方是项目通过 API 实时推送的 SVG 图表/统计/表格等内容区）、**右侧 VISITOR SIGNAL 来访光路与城市图层**，以及下移贴近页面底部的「把世界，连成一束光。」标语与网络概览。项目卫星每 6 秒转过一个槽位，在地球正下方最中间的指定点**放大并暂停 1 秒**再继续，左侧卡片同步切换；悬停任意卫星也会立即切换卡片。卫星底部有一枚按项目浏览量 `visits / 1000` 填充的水泡（1000 封顶）；项目站点访客按 IP 国家/地区归类后，通过 15 个城市枢纽用细光线把浏览传到对应卫星。页面右上角还有 **「管理项目」** 可视化编辑器。每个项目可以在自己的网站嵌入一行 `/tracker.js`，通过 `POST /api/v1/projects/{id}/visits` / `GET /api/v1/projects/{id}/stats` 拿到自己的用户浏览统计。
+
+![第三结点 · 城市光链](globe/docs/assets/desktop-home.webp)
+
+- 本地启动：`cd globe && node server.mjs` → <http://127.0.0.1:4173>（详见 [globe/README.md](globe/README.md)）
+- 项目接入文档（推送卡片 + 展示页来访 + 项目自己的统计）：[globe/docs/INTEGRATION.md](globe/docs/INTEGRATION.md)
+- 项目管理 / 图标与链接来源 / 项目统计接入：[globe/README.md](globe/README.md) 第 2、4、6 节 + [globe/docs/INTEGRATION.md](globe/docs/INTEGRATION.md) 2.8、3.5 节
+- 项目卡片下方内容推送（Project Signal · **MVP 已实现**）：项目主动 `PUT /api/v1/projects/{id}/content`，声明式内容块 JSON（`stat-grid` / `chart` / `markdown` / `list` / `table` / `progress` / `image`），页面每 5 秒轮询并用**纯 SVG 自绘**折线/面积/柱状/K 线；无 embed、无原始 HTML。设计说明：[globe/docs/CONTENT_PUSH_PLAN.md](globe/docs/CONTENT_PUSH_PLAN.md)；接入：[globe/docs/INTEGRATION.md](globe/docs/INTEGRATION.md) 2.9 节
+- 机器可读契约：运行后访问 `GET /api/v1/openapi.json`
+
+`globe/` 是独立子项目（自己的 `package.json`、服务端、数据与文档），不参与上面的 OSS Workbench CLI/MCP 构建；两者共享同一个 GitHub 仓库与公开仓库列表。
+
 ## 为什么做这个项目
 
 维护开源项目时，真正耗时的通常不是写代码，而是持续处理这些碎片工作：
